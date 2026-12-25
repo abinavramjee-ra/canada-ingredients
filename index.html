@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn about food ingredients, their uses, safety information and Canadian food regulations.">
+    <title>Canada Ingredients | Understand Your Food</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <header class="site-header">
+        <nav class="navbar">
+            <a href="#home" class="logo">Canada<span>Ingredients</span></a>
+
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#ingredients">Ingredients</a>
+                <a href="#comparison">Compare</a>
+                <a href="#about">About</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <p class="eyebrow">UNDERSTAND WHAT YOU EAT</p>
+                <h1>Know Your Ingredients. Make Better Choices.</h1>
+                <p>
+                    Explore food ingredients, understand why they are used,
+                    and learn about their safety information and Canadian regulations.
+                </p>
+                <a href="#ingredients" class="primary-btn">Explore Ingredients</a>
+            </div>
+        </section>
+
+        <section id="ingredients" class="ingredients-section">
+            <div class="section-heading">
+                <p class="eyebrow">FOOD INGREDIENT DIRECTORY</p>
+                <h2>Explore Ingredients</h2>
+                <p>Search and discover information about common food ingredients.</p>
+            </div>
+
+            <div class="search-container">
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Search ingredients..."
+                    aria-label="Search ingredients"
+                >
+                <button id="clearSearch" type="button">Clear</button>
+            </div>
+
+            <div class="filter-toolbar">
+                <div class="filter-buttons" aria-label="Filter ingredients by category">
+                    <button class="filter-btn active" data-category="All" type="button">All</button>
+                    <button class="filter-btn" data-category="Preservative" type="button">Preservatives</button>
+                    <button class="filter-btn" data-category="Sweetener" type="button">Sweeteners</button>
+                    <button class="filter-btn" data-category="Colour" type="button">Colours</button>
+                    <button class="filter-btn" data-category="Emulsifier" type="button">Emulsifiers</button>
+                    <button class="filter-btn" data-category="Other" type="button">Other</button>
+                </div>
+
+                <div class="sort-container">
+                    <label for="sortSelect">Sort:</label>
+                    <select id="sortSelect">
+                        <option value="default">Default</option>
+                        <option value="az">Name A–Z</option>
+                        <option value="za">Name Z–A</option>
+                    </select>
+                </div>
+            </div>
+
+            <p id="resultsCount" class="results-count" aria-live="polite"></p>
+
+            <div id="ingredientGrid" class="ingredient-grid"></div>
+
+            <p id="noResults" class="no-results" hidden>
+                No ingredients found. Try another search or category.
+            </p>
+        </section>
+
+        <section id="comparison" class="comparison-section">
+            <div class="section-heading">
+                <p class="eyebrow">UNDERSTAND THE DIFFERENCES</p>
+                <h2>Compare Ingredients</h2>
+                <p>Select two ingredients to compare their information side by side.</p>
+            </div>
+
+            <div class="comparison-selectors">
+                <div>
+                    <label for="ingredientOne">First Ingredient</label>
+                    <select id="ingredientOne">
+                        <option value="">Select an ingredient</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="ingredientTwo">Second Ingredient</label>
+                    <select id="ingredientTwo">
+                        <option value="">Select an ingredient</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="comparisonResults" class="comparison-results" aria-live="polite">
+                <p>Select two different ingredients to compare them.</p>
+            </div>
+        </section>
+
+        <section id="about" class="about-section">
+            <div class="section-heading">
+                <p class="eyebrow">ABOUT THE PROJECT</p>
+                <h2>About Canada Ingredients</h2>
+            </div>
+
+            <p>
+                Canada Ingredients is an educational project designed to help
+                people understand common food ingredients, their purposes,
+                and the information available about their use in Canada.
+            </p>
+
+            <p>
+                Information on this website is educational and should not be
+                treated as medical advice or as confirmation that every use
+                of an ingredient is permitted in Canada.
+            </p>
+
+            <a
+                href="https://www.canada.ca/en/health-canada/services/food-nutrition/food-safety/food-additives/lists-permitted.html"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                Visit Health Canada food additive information
+            </a>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Canada Ingredients. Educational project.</p>
+        <p>Information should be checked against official Canadian sources.</p>
+    </footer>
+
+    <!-- Ingredient Details Modal -->
+    <div id="ingredientModal" class="modal" role="dialog"
+         aria-modal="true" aria-labelledby="modalName" hidden>
+
+        <div class="modal-content">
+            <button id="closeModal" class="close-modal"
+                    type="button" aria-label="Close details">&times;</button>
+
+            <span id="modalCategory" class="ingredient-category"></span>
+            <h2 id="modalName"></h2>
+
+            <div class="modal-section">
+                <h3>Description</h3>
+                <p id="modalDescription"></p>
+            </div>
+
+            <div class="modal-section">
+                <h3>Uses</h3>
+                <p id="modalUses"></p>
+            </div>
+
+            <div class="modal-section">
+                <h3>Common Foods</h3>
+                <p id="modalCommonFoods"></p>
+            </div>
+
+            <div class="modal-section">
+                <h3>Safety Information</h3>
+                <p id="modalSafetyInformation"></p>
+            </div>
+
+            <div class="modal-section">
+                <h3>Source</h3>
+                <p id="modalSource"></p>
+            </div>
+
+            <div class="modal-section regulation-section">
+                <h3>Canadian Regulation</h3>
+                <p id="modalRegulation"></p>
+                <p id="modalVerification" class="verification-status"></p>
+
+                <a id="officialReference"
+                   href="https://www.canada.ca/en/health-canada/services/food-nutrition/food-safety/food-additives/lists-permitted.html"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    View Health Canada Reference
+                </a>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

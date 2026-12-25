@@ -1,0 +1,548 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #26352b;
+    background: #ffffff;
+    line-height: 1.6;
+}
+
+a {
+    color: #237a45;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+/* Navigation */
+
+.site-header {
+    background: #ffffff;
+    border-bottom: 1px solid #e8eee9;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.navbar {
+    max-width: 1200px;
+    margin: auto;
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 800;
+    text-decoration: none;
+    color: #237a45;
+}
+
+.logo span {
+    color: #26352b;
+    margin-left: 4px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #34443a;
+    font-weight: 600;
+}
+
+.nav-links a:hover {
+    color: #237a45;
+}
+
+/* Hero */
+
+.hero {
+    min-height: 430px;
+    padding: 80px 24px;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(120deg, #eaf6ec, #f7fbf7);
+}
+
+.hero-content {
+    max-width: 900px;
+    margin: auto;
+    text-align: center;
+}
+
+.eyebrow {
+    color: #237a45;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.hero h1 {
+    color: #1e5634;
+    font-size: clamp(34px, 5vw, 54px);
+    line-height: 1.15;
+    margin-bottom: 20px;
+}
+
+.hero-content > p:not(.eyebrow) {
+    max-width: 650px;
+    margin: 0 auto 28px;
+    color: #536358;
+    font-size: 17px;
+}
+
+.primary-btn {
+    display: inline-block;
+    background: #237a45;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 13px 25px;
+    border-radius: 7px;
+    font-weight: 700;
+}
+
+.primary-btn:hover {
+    background: #185d33;
+}
+
+/* General sections */
+
+.ingredients-section,
+.comparison-section,
+.about-section {
+    padding: 65px 24px;
+}
+
+.ingredients-section {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.section-heading h2 {
+    font-size: 32px;
+    color: #1e5634;
+    margin-bottom: 8px;
+}
+
+.section-heading > p:last-child {
+    color: #68766b;
+}
+
+/* Search */
+
+.search-container {
+    display: flex;
+    max-width: 650px;
+    margin: 30px auto 22px;
+    gap: 10px;
+}
+
+.search-container input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px 15px;
+    border: 1px solid #cdd9cf;
+    border-radius: 7px;
+    outline: none;
+}
+
+.search-container input:focus,
+.sort-container select:focus,
+.comparison-selectors select:focus {
+    border-color: #237a45;
+    outline: 2px solid #d7eddd;
+}
+
+.search-container button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 7px;
+    background: #237a45;
+    color: white;
+    cursor: pointer;
+}
+
+.search-container button:hover {
+    background: #185d33;
+}
+
+/* Filters and sorting */
+
+.filter-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.filter-buttons {
+    display: flex;
+    gap: 9px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    padding: 9px 15px;
+    border: 1px solid #cdd9cf;
+    border-radius: 20px;
+    background: white;
+    color: #34443a;
+    cursor: pointer;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: #237a45;
+    border-color: #237a45;
+    color: white;
+}
+
+.sort-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.sort-container select {
+    padding: 9px;
+    border: 1px solid #cdd9cf;
+    border-radius: 6px;
+    background: white;
+}
+
+.results-count {
+    color: #68766b;
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+/* Ingredient cards */
+
+.ingredient-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.ingredient-card {
+    padding: 23px;
+    border: 1px solid #e0e9e2;
+    border-radius: 12px;
+    background: white;
+    box-shadow: 0 4px 15px rgba(30, 70, 40, 0.05);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.ingredient-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 22px rgba(30, 70, 40, 0.1);
+}
+
+.ingredient-category {
+    display: inline-block;
+    padding: 5px 11px;
+    border-radius: 20px;
+    background: #eaf6ec;
+    color: #237a45;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.ingredient-card h3 {
+    color: #1e5634;
+    margin: 13px 0 8px;
+    font-size: 21px;
+}
+
+.ingredient-card p {
+    color: #68766b;
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.details-btn {
+    border: none;
+    background: transparent;
+    color: #237a45;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.details-btn:hover {
+    text-decoration: underline;
+}
+
+.no-results {
+    text-align: center;
+    padding: 35px;
+    color: #68766b;
+}
+
+/* Comparison */
+
+.comparison-section {
+    background: #f3f8f3;
+}
+
+.comparison-section .section-heading {
+    max-width: 750px;
+    margin: 0 auto 30px;
+}
+
+.comparison-selectors {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    max-width: 750px;
+    margin: auto;
+}
+
+.comparison-selectors label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.comparison-selectors select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cdd9cf;
+    border-radius: 7px;
+    background: white;
+}
+
+.comparison-results {
+    max-width: 1000px;
+    margin: 30px auto 0;
+    overflow-x: auto;
+}
+
+.comparison-results > p {
+    text-align: center;
+    color: #68766b;
+}
+
+.comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    text-align: left;
+}
+
+.comparison-table th,
+.comparison-table td {
+    padding: 14px;
+    border: 1px solid #dce5dd;
+    vertical-align: top;
+    min-width: 150px;
+}
+
+.comparison-table th {
+    background: #237a45;
+    color: white;
+}
+
+.comparison-table td:first-child {
+    background: #f0f5f0;
+    font-weight: 700;
+}
+
+/* About */
+
+.about-section {
+    max-width: 850px;
+    margin: auto;
+    text-align: center;
+}
+
+.about-section p {
+    color: #59675d;
+    margin: 12px 0;
+}
+
+.about-section a {
+    display: inline-block;
+    margin-top: 15px;
+    font-weight: 700;
+}
+
+/* Modal */
+
+.modal[hidden] {
+    display: none;
+}
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(0, 0, 0, 0.55);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal-content {
+    position: relative;
+    width: 100%;
+    max-width: 650px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: white;
+    padding: 32px;
+    border-radius: 12px;
+}
+
+.close-modal {
+    position: absolute;
+    top: 12px;
+    right: 17px;
+    border: none;
+    background: transparent;
+    color: #536358;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.modal-content h2 {
+    color: #1e5634;
+    margin: 12px 35px 20px 0;
+}
+
+.modal-section {
+    margin-top: 20px;
+}
+
+.modal-section h3 {
+    color: #237a45;
+    margin-bottom: 6px;
+    font-size: 17px;
+}
+
+.modal-section p {
+    color: #59675d;
+    line-height: 1.7;
+}
+
+.regulation-section {
+    background: #f3f8f3;
+    padding: 18px;
+    border-radius: 9px;
+}
+
+.verification-status {
+    font-weight: 700;
+    margin-top: 10px;
+}
+
+#officialReference {
+    display: inline-block;
+    margin-top: 12px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+#officialReference:hover {
+    text-decoration: underline;
+}
+
+/* Footer */
+
+.site-footer {
+    background: #1e5634;
+    color: white;
+    text-align: center;
+    padding: 25px 20px;
+}
+
+.site-footer p {
+    font-size: 13px;
+    margin: 4px 0;
+}
+
+/* Responsive design */
+
+@media (max-width: 850px) {
+    .ingredient-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .filter-toolbar {
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 600px) {
+    .navbar {
+        flex-direction: column;
+    }
+
+    .nav-links {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .hero {
+        min-height: 380px;
+        padding: 60px 20px;
+    }
+
+    .ingredient-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .comparison-selectors {
+        grid-template-columns: 1fr;
+    }
+
+    .filter-toolbar {
+        flex-direction: column;
+    }
+
+    .search-container {
+        flex-wrap: wrap;
+    }
+
+    .search-container input {
+        flex-basis: 100%;
+    }
+
+    .modal-content {
+        padding: 25px 20px;
+    }
+
+    .ingredients-section,
+    .comparison-section,
+    .about-section {
+        padding: 45px 18px;
+    }
+}
